@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111317"><title>GROZNY 7007 SIM</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;padding:18px 12px;background:radial-gradient(ellipse at top,#30343b,#101318 65%,#08090b);color:#edf0f3;font-family:Arial,sans-serif}
+.panel{max-width:460px;margin:12px auto;padding:18px;border:1px solid #59616b;border-radius:22px;background:linear-gradient(145deg,#30343b,#171a1f 65%,#111317);box-shadow:0 20px 50px #000b,inset 0 1px #fff2}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.logo{font-weight:900;letter-spacing:2px;font-size:19px}.logo b{color:#d9b45f}.tag{font-size:9px;color:#aab1b9;border:1px solid #59616b;border-radius:20px;padding:6px}
+.screen{background:#080c0d;border:2px solid #41464a;border-radius:10px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;box-shadow:inset 0 0 18px #000}.screen small{display:block;color:#78858a;font-size:9px;letter-spacing:2px;margin-bottom:5px}#readout{font:19px monospace;letter-spacing:2px;color:#61e5a0}.led{width:11px;height:11px;border-radius:50%;background:#542328}.led.on{background:#57e69b;box-shadow:0 0 12px #57e69b}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation;user-select:none;color:#eee;font-weight:800;letter-spacing:1px;border-radius:9px}
+#power{width:100%;padding:16px;background:linear-gradient(#a83c43,#67242a);border:1px solid #b34a50;font-size:16px}#power.on{background:linear-gradient(#268e60,#125339);border-color:#52d99b}
+.label{font-size:9px;color:#9da5ae;letter-spacing:2px;margin:19px 0 10px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mode,.secondary{padding:15px 8px;background:linear-gradient(#41464e,#252930);border:1px solid #555b64;font-size:13px}.mode span{display:block;font-size:9px;color:#c2c7cc;font-weight:400;margin-top:5px;letter-spacing:.3px}.mode.active{background:linear-gradient(#c49a46,#78551d);border-color:#f0d17e}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.secondary{width:100%}.horn{background:linear-gradient(#a57c2c,#654718);border-color:#d6ae5b}
+.slider{display:flex;justify-content:space-between;color:#aeb5bd;font-size:11px;margin:12px 0 6px}input{width:100%;accent-color:#d8b15a}
+.knobs{display:flex;justify-content:center;gap:25px;margin:17px 0 3px}.knob{height:92px;width:92px;border-radius:50%;border:3px solid #59616b;background:radial-gradient(circle at 35% 30%,#565c65,#20242a 60%,#101216 75%);box-shadow:0 8px 18px #000a,inset 0 2px 4px #fff3;display:grid;place-items:center;position:relative}.knob:before{content:"";position:absolute;top:7px;left:calc(50% - 2px);height:22px;width:4px;background:#d8b15a;border-radius:3px;transform-origin:2px 38px;transform:rotate(var(--angle,0deg))}.knob strong{font-size:10px}.knoblabel{text-align:center;color:#89929b;font-size:9px;margin-top:6px;letter-spacing:1px}
+.mic{display:flex;align-items:center;gap:12px;margin-top:18px;padding:12px;background:#15181d;border:1px solid #454a52;border-radius:12px}.micicon{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#4a5059,#252a30);border:1px solid #6b737d;font-size:20px}#ptt{flex:1;padding:14px 6px;background:linear-gradient(#9c353b,#5d2025);border:1px solid #c45b60;font-size:12px}#ptt.down{background:linear-gradient(#268e60,#125339)}
+footer{text-align:center;color:#68717a;font-size:9px;line-height:1.5;margin:17px 4px 2px}
+</style></head><body><main class="panel">
+<header><div class="logo">GROZNY <b>7007</b></div><div class="tag">AUDIO SIMULATOR</div></header>
+<div class="screen"><div><small>SELECTED FUNCTION</small><div id="readout">SYSTEM OFF</div></div><div id="led" class="led"></div></div>
+<button id="power">⏻ &nbsp; POWER ON</button>
+<div class="label">SIREN SELECT</div>
+<div class="modes">
+<button class="mode" data-mode="WAIL">WAIL<span>Slow rising / falling</span></button>
+<button class="mode" data-mode="YELP">YELP<span>Fast sweeping tone</span></button>
+<button class="mode" data-mode="HI-LO">HI-LO<span>Alternating two-tone</span></button>
+<button class="mode" data-mode="PULSAR">PULSAR<span>Rhythmic pulsing</span></button>
+</div>
+<div class="row"><button id="horn" class="secondary horn">AIR HORN</button><button id="standby" class="secondary">STANDBY</button></div>
+<div class="label">AUDIO CONTROL</div>
+<div class="slider"><span>MASTER VOLUME</span><b id="volText">65%</b></div><input id="volume" type="range" min="0" max="100" value="65">
+<div class="knobs"><div><div class="knob" id="volKnob"><strong>LEVEL</strong></div><div class="knoblabel">VOLUME</div></div><div><div class="knob" id="modeKnob"><strong>MODE</strong></div><div class="knoblabel">SELECTOR</div></div></div>
+<div class="row"><button id="mute" class="secondary">MUTE</button><button id="allOff" class="secondary">ALL OFF</button></div>
+<div class="mic"><div class="micicon">🎙</div><button id="ptt">HOLD — PTT / PA SIM</button></div>
+<footer>ORIGINAL SYNTHETIC SOUND DESIGN · BROWSER SIMULATION<br>NOT AN AUTHENTIC RECORDING OR CONTROL FOR REAL EQUIPMENT</footer>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);let ac=null,master=null,on=false,mute=false,mode=null,loop=null,voices=[],ptt=false;
+function init(){if(!ac){let AC=window.AudioContext||window.webkitAudioContext;if(!AC){alert('Web Audio не поддерживается');return false}ac=new AC();master=ac.createGain();master.gain.value=.65;master.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return true}
+function voice(f,type,level){let o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=0;o.connect(g);g.connect(master);o.start();g.gain.setTargetAtTime(level,ac.currentTime,.04);let v={o,g};voices.push(v);return v}
+function clear(){voices.forEach(v=>{try{v.g.gain.setTargetAtTime(0,ac.currentTime,.02);v.o.stop(ac.currentTime+.16)}catch(e){}});voices=[]}
+function stopLoop(){if(loop){clearInterval(loop);loop=null}}
+function silence(){stopLoop();clear()}
+function setFreq(v,f){[1,2,.5].forEach((m,i)=>v[i].o.frequency.setTargetAtTime(f*m,ac.currentTime,.045))}
+function level(n){if(master)master.gain.setTargetAtTime(mute?0:n,ac.currentTime,.04)}
+function ui(){$('power').classList.toggle('on',on);$('power').textContent=on?'⏻  POWER OFF':'⏻  POWER ON';$('led').classList.toggle('on',on);$('readout').textContent=on?(mode||'STANDBY'):'SYSTEM OFF';document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('modeKnob').style.setProperty('--angle',`${Math.max(0,['WAIL','YELP','HI-LO','PULSAR'].indexOf(mode))*32-48}deg`)}
+function powerOn(){if(!init())return;on=true;ui()}
+function allOff(){on=false;mode=null;ptt=false;silence();ui();$('ptt').classList.remove('down')}
+function choose(name){if(!on)powerOn();if(!on||!init())return;silence();mode=name;ui();let v=[voice(510,'sawtooth',.10),voice(1020,'triangle',.035),voice(255,'sine',.045)],set=f=>setFreq(v,f);
+if(name==='WAIL'){let t=0;loop=setInterval(()=>{t+=.055;set(510+360*(.5-.5*Math.cos(t)))},45)}
+if(name==='YELP'){let t=0;loop=setInterval(()=>{t+=.12;set(470+420*(.5-.5*Math.cos(t)))},28)}
+if(name==='HI-LO'){let h=false;set(510);loop=setInterval(()=>{h=!h;set(h?830:470)},620)}
+if(name==='PULSAR'){let h=false;loop=setInterval(()=>{h=!h;v.forEach(x=>x.g.gain.setTargetAtTime(h?.15:.012,ac.currentTime,.025))},190)}
+level(Number($('volume').value)/100)}
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>choose(b.dataset.mode));
+$('power').onclick=()=>on?allOff():powerOn();$('allOff').onclick=allOff;
+$('standby').onclick=()=>{if(!on)powerOn();silence();mode=null;ui()};
+$('horn').onclick=()=>{if(!on)powerOn();if(!on||!init())return;silence();mode='AIR HORN';ui();let v=[voice(390,'sawtooth',.16),voice(575,'triangle',.055),voice(195,'sine',.07)];level(Number($('volume').value)/100);setTimeout(()=>{v.forEach(x=>{try{x.g.gain.setTargetAtTime(0,ac.currentTime,.04);x.o.stop(ac.currentTime+.15)}catch(e){}});mode=null;ui()},850)};
+$('volume').oninput=e=>{let n=+e.target.value;$('volText').textContent=n+'%';$('volKnob').style.setProperty('--angle',`${-135+n*2.7}deg`);if(on&&!mute)level(n/100)};
+$('mute').onclick=()=>{mute=!mute;$('mute').textContent=mute?'UNMUTE':'MUTE';if(on)level(Number($('volume').value)/100)};
+$('ptt').addEventListener('pointerdown',e=>{e.preventDefault();if(ptt)return;ptt=true;if(!on)powerOn();if(!on||!init())return;silence();mode='PA SIM';ui();$('ptt').classList.add('down');let v=voice(185,'triangle',.045);v.o.frequency.value=185;});
+function release(){if(!ptt)return;ptt=false;$('ptt').classList.remove('down');silence();mode=null;ui()}
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>$('ptt').addEventListener(ev,release));document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
+$('volKnob').style.setProperty('--angle',`${-135+65*2.7}deg`);ui();
+})();
+</script></body></html>
